@@ -7,6 +7,15 @@
 # Logs
 *.log
 
+.gradle/*
+gradle/*
+*.code-workspace
+build/*
+dist/*
+gradle.*
+gradlew*
+
+
 # IDE files
 # IntelliJ
 .idea/
@@ -52,3 +61,7 @@ replay_pid*
 # Third party JAR files from Ghidra
 lib/*.jar
 
+.python-version
+pyproject.toml
+requirements.txt
+requirements.txt

@@ -27,6 +27,7 @@ import ghidra.app.script.GhidraScriptLoadException;
 import ghidra.app.script.GhidraScriptProvider;
 import ghidra.app.script.GhidraScriptUtil;
 import ghidra.app.script.GhidraState;
+import ghidra.app.script.ScriptControls;
 import ghidra.app.util.parser.FunctionSignatureParser;
 import ghidra.framework.model.Project;
 import ghidra.framework.plugintool.PluginTool;
@@ -113,7 +114,7 @@ public class GhidraAnalysisService {
             StringWriter stringWriter = new StringWriter();
             PrintWriter ouWriter = new PrintWriter(stringWriter);
 
-            script.execute(ghidraState, TaskMonitor.DUMMY, ouWriter);
+            script.execute(ghidraState, new ScriptControls(ouWriter, ouWriter, TaskMonitor.DUMMY));
 
             // Remove the script, should this be a configurable choice?
             if (scriptFile.exists()) {
